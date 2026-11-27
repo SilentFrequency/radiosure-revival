@@ -29,7 +29,8 @@ current station list (from the
 
 ## Getting RadioSure itself
 
-Nothing here includes the player — you need a copy first, and TheBestware's own
+Everything here is free, and none of it includes the player — you need a copy
+first, and TheBestware's own
 site has been gone since March 2022. The last free installer is preserved here:
 
 - **[JazzfanRS/Radiosure-station-database](https://github.com/JazzfanRS/Radiosure-station-database)**
@@ -38,9 +39,9 @@ site has been gone since March 2022. The last free installer is preserved here:
 - **[radiosure.fr](https://www.radiosure.fr)** — the surviving community hub,
   and the daily-rebuilt database if you would rather not run a script.
 
-**Do not pay anyone for RadioSure.** It is being sold — typically as a skin pack
-with the player bundled in, a dozen colourful skins and a copy of the app. That
-copy is not theirs to give. The free build always was free, the paid licences
+**Do not pay anyone for RadioSure.** It is being sold — typically as a paid skin
+pack with a copy of the player inside. The skins are not the problem; the copy
+of the player is, because it is not theirs to give. The free build always was free, the paid licences
 came from a developer no longer trading, and nobody has acquired the right to
 resell either. What you would actually be buying is a repackaged installer of
 abandoned software from a stranger, which is a well-worn way to deliver
