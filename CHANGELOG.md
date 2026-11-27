@@ -2,47 +2,9 @@
 
 ## 2026-11-27 — Arcane Broadcast and Purple Arcane
 
-### New: Arcane Broadcast
-
-771×741 / 505×484. A wizard's radio in a candlelit library. Under the stars sit
-two baked labels, *Station Name* and *Now Playing*, with the live text beneath
-each: the first skin here to use `SongTitle`, which shows the song on its own
-line. The spectrum plays in gold across the crystal ball, and bitrate, time and
-buffer each have a bar of the round panel. The station list fills the lower-left
-panel, with the search box and the station count in the slots above it. The
-render's rune discs are the buttons; their painted icons did not match
-RadioSure's functions, so each key repaints its disc and draws its own glyph.
-
-The background is a VisionFX render of a blank Nano Banana cabinet. Three
-finishing passes are done in code: a rosewood grade on the wood with the carving
-lifted, more colour and a soft glow on the crystals, and a standing quill
-cropped and painted out.
-
-### New: Purple Arcane
-
-753×748 / 505×532. The same cabinet in Purple Heart wood and gold on a dark
-ground. That render keeps Arcane Broadcast's layout to the pixel, so it reuses
-the same generator with new art and larger type. The title is engraved gold
-calligraphic script (Edwardian Script ITC) with glitter and a few twinkles, between two
-Elder Futhark runes from Segoe UI Historic. The frame runs low enough for the
-dragon to stand whole on the desk.
-
-### Extras some setups use
-
-Both skins ship `knob.txt`, the position of the brass knob, and Purple Arcane
-ships `shape1.png` and `shape2.png`, outline masks that keep the cabinet, desk
-and dragon. RadioSure itself ignores all three.
-
-### Worth knowing if you build skins
-
-- `SongTitle` works: it shows the current song on its own, while `RotatedInfo`
-  keeps the station.
-- The title plaque on these renders is taller than it looks: its open panel is
-  rows 103..146. Measure the panel inside the rails, not the wood around them.
-- Windows stretches RadioSure (it is not DPI-aware), which softens fine
-  lettering. Keep glows tight and sharpen baked text at its final size.
-- A dark-wall outline must protect the cabinet body: shadowed wood can be as dark
-  as the wall, and a flood fill leaks straight into it.
+- **New skin: Arcane Broadcast.** A wizard's radio in rosewood and crystal.
+- **New skin: Purple Arcane.** The same radio in purple and gold, with an engraved script title.
+- **New, optional: `Extras\`.** Shaper cuts the window to a skin's outline; Knob makes a painted volume knob work.
 
 ## 2026-09-27 — Golden Aether
 

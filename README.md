@@ -203,6 +203,28 @@ interface, rather than making it visible.
 
 That's it. Nothing about how you use the player changes.
 
+### Optional: shaped windows and a working knob
+
+Two small helpers in `Extras\`, for skins that support them. Without them those
+skins still work, as plain rectangles with a painted knob.
+
+- **Shaper** cuts the window to the skin's outline (`shape1.png` / `shape2.png`).
+  Purple Arcane has one.
+- **Knob** turns the skin's painted volume knob into a real one: drag round it or
+  use the mouse wheel (`knob.txt`). Arcane Broadcast and Purple Arcane have one.
+
+To install, copy the four scripts into the folder **next to `RadioSure.exe`**,
+then run either or both installers. Each sets up a task that starts at logon,
+for your account only, with no admin rights:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Install-ShaperWatch.ps1
+powershell -ExecutionPolicy Bypass -File .\Install-KnobWatch.ps1
+```
+
+Add `-Uninstall` to remove one. Neither ever writes to RadioSure's own files.
+Each keeps a short log beside the player (`shaper-log.txt`, `knob-log.txt`).
+
 ### What "complete" means for a skin
 
 Plenty of skins in circulation — including ones people charge for — look

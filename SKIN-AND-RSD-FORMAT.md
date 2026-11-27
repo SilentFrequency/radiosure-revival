@@ -200,6 +200,11 @@ Useful specifics:
 - There is **no bold, font or weight setting**. The text controls take
   `TextSize`, `TextAlign`, `TextColor`, `BkColor` and `GlowColor`. The glow is
   a coloured halo behind the letters, not a heavier stroke.
+- `SongTitle` works: it shows the current song on a line of its own, while
+  `RotatedInfo` keeps showing the station. Arcane Broadcast uses both.
+- RadioSure is not DPI-aware, so on a scaled display Windows stretches the whole
+  window and softens fine lettering baked into the background. Keep glows tight
+  and sharpen baked text at the window's final size.
 
 ### An empty value crashes the player
 
@@ -246,3 +251,9 @@ The practical consequence: whatever sits around your artwork is part of the
 skin and has to be *designed*, not wished away. Give it something deliberate —
 a ground, a shadow, a surround that reads as intentional — because the rectangle
 is going to be visible no matter what you put in the alpha channel.
+
+The optional `Extras\Shaper.ps1` gets round this from outside the player: it
+cuts RadioSure's window to a mask the skin ships (`shape1.png`, `shape2.png`;
+white keeps, black cuts). If you make masks from a dark background by flood
+filling, protect the body of the artwork first: shadowed wood can be as dark as
+the background, and the fill leaks straight into it.
