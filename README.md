@@ -75,6 +75,8 @@ on either build.
 | **Unicorn** | 716×553 | Loud on purpose. A glitter unicorn whose jewelled collar and speech bubble are the controls, with the station list in a magic-mirror board beside it. Built from the Gramophone by `Build-UnicornSkin.ps1`. Best with **English Short** (below). |
 | **Mechanno** | 874×432 | A radio a child built from a 1960s Meccano set: chipped enamel, parts from two sets, pencil scribbles on the control plate. The five knobs are the main controls, and the small keys are brass nuts bolted over the top girder's holes. Toggles stay lit while on: an orange ring for playing, red for muted or recording. The station list sits in a bay left empty in the build. Built from the Gramophone by `Build-MechannoSkin.ps1`. |
 | **Golden Aether** | 991×491 | A golden cyberpunk boombox on a desk in a stone room, beside a gold-framed glass panel that holds the station list. The radio's own knobs and speakers are the controls: the big speaker hubs are Play and Mute, the lower speakers are Rec, Back, Next and Always on Top, and a spare brass knob fills an empty slot as Expand. The spectrum plays in the radio's golden screen, and the running time has a dark window of its own. Built from Mechanno by `Build-GoldenAetherSkin.ps1`. Best with **English Short** (below). |
+| **Arcane Broadcast** | 771×741 | A wizard's radio in rosewood and crystal, in a candlelit library, with a dragon on the desk. The station name and the song sit under the stars, the spectrum plays in the crystal ball, and bitrate, time and buffer have a round window of their own. The painted rune discs are the buttons, repainted with clear glyphs. Built by `Build-ArcaneBroadcastSkin.ps1`. |
+| **Purple Arcane** | 753×748 | The same cabinet in Purple Heart wood and gold, on a dark ground. The title is engraved gold script with glitter, between two runes, and the type is larger throughout. Built from the same generator by `Build-PurpleArcaneSkin.ps1`. |
 
 Every skin includes both the expanded and the collapsed window state. As with
 the other skins, some things in the artwork are left for you to find rather
@@ -382,7 +384,7 @@ connection. No installs, no modules, no dependencies.
   code — every gradient, knob, grille and speck of grit is a `System.Drawing`
   call in a PowerShell script, with no photographs, no clip art and no
   hand-painted files. **Hallows Eve Photo**, **Gramophone**, **Unicorn**,
-  **Mechanno** and **Golden Aether** are the exceptions: their backgrounds are
+  **Mechanno**, **Golden Aether** and the two **Arcane** skins are the exceptions: their backgrounds are
   rendered images, and the source files
   ship in `Skins\source\`. Everything laid over those backgrounds — plates,
   wells, keys, sliders, spectrum — is drawn in code like the rest. Hallows Eve
@@ -407,6 +409,12 @@ connection. No installs, no modules, no dependencies.
   the author; the stone room and the framed glass panel are a **Nano Banana**
   render. The build script sets the radio into the room and widens the panel in
   code. Both source images are in `Skins\source\`.
+- **Arcane Broadcast** and **Purple Arcane** are **VisionFX** renders of a blank
+  cabinet first drawn by **Nano Banana**; that first render, lettered, was the
+  guide for where the words go and how big they are
+  (`Skins\source\arcane-broadcast-guide.jpg`). The wood grade, the crystal
+  colour and glow, the removal of a standing quill, the engraved title and every
+  key are done in code, so both rebuild end to end from their generators.
 
 The skin artwork and the scripts are free to use, modify and share. A credit is
 appreciated but not required. If you make a nicer colourway, please post it —
