@@ -5,6 +5,7 @@
 - **New skin: Arcane Broadcast.** A wizard's radio in rosewood and crystal.
 - **New skin: Purple Arcane.** The same radio in purple and gold, with an engraved script title.
 - **New, optional: `Extras\`.** Shaper cuts the window to a skin's outline; Knob makes a painted volume knob work.
+- **The station updater has moved** to its own repo, [radiosure-station-updater](https://github.com/SilentFrequency/radiosure-station-updater). The format notes are now `SKIN-FORMAT.md`.
 
 ## 2026-09-27 — Golden Aether
 

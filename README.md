@@ -1,18 +1,17 @@
-# Radiation King — skins and a station updater for Radio? Sure!
+# Radiation King — skins for Radio? Sure!
 
-Two things for anyone still running RadioSure in 2026:
+> **Station list empty or out of date?** That is fixed by the
+> **[RadioSure Station Updater](https://github.com/SilentFrequency/radiosure-station-updater)**,
+> which has its own repo. It rebuilds the list from Radio-Browser: about 50,000
+> working stations.
 
-1. **A growing set of skins** — among them three styled after the 1950s valve radio from Fallout, two
-   upright ones cut as a headstone, a wizard's gramophone, a glitter unicorn,
-   a well-played-with Meccano radio, a golden cyberpunk boombox, and an accessible
-   high-contrast skin.
-2. **A station database updater** — a PowerShell script that rebuilds RadioSure's
-   station list from the live [Radio-Browser](https://www.radio-browser.info)
-   directory. About 50,000 working stations, and it can run itself weekly.
+A growing set of skins for anyone still running RadioSure in 2026: among them
+three styled after the 1950s valve radio from Fallout, two upright ones cut as a
+headstone, a wizard's gramophone, a glitter unicorn, a well-played-with Meccano
+radio, a golden cyberpunk boombox, and an accessible high-contrast skin.
 
-There is also **`SKIN-AND-RSD-FORMAT.md`**, which documents the `.rsd` and skin
-formats properly, including a few things that do not appear to be written down
-anywhere else. If you only take one thing from this package, take that file.
+There is also **`SKIN-FORMAT.md`**, which documents the skin format properly,
+including a few things that do not appear to be written down anywhere else.
 
 ![Radiation King](screenshot.png)
 
@@ -20,15 +19,11 @@ anywhere else. If you only take one thing from this package, take that file.
 
 ## Why
 
-RadioSure's own server went dark in March 2022, so the built-in updater has
-nothing to talk to and the shipped database has been rotting ever since. Most
-people conclude the app is dead and move on. It isn't — the player still works
-beautifully, it just needs a current station list.
-
-Philiweb (GHbasicuser) solved this years ago at
-[radiosure.fr](https://www.radiosure.fr) and has been quietly rebuilding the
-database every single day since. This package is a second route to the same
-place, plus a skin, plus notes.
+RadioSure's own server went dark in March 2022, and most people concluded the
+app was dead. It isn't — the player still works beautifully, it just needs a
+current station list (from the
+[updater](https://github.com/SilentFrequency/radiosure-station-updater) or
+[radiosure.fr](https://www.radiosure.fr)) and, here, some new clothes.
 
 ---
 
@@ -56,7 +51,7 @@ who give them away.
 **If you already own the paid version, leave it alone.** The paid and free lines
 number *separately*, so the free `2.2.1046` is not an upgrade over a paid
 `2.2.1042` — installing it replaces a licensed binary with a lesser one. Back up
-your install folder before you experiment. The updater and skin in this repo work
+your install folder before you experiment. The skins here, and the updater, work
 on either build.
 
 ---
@@ -244,7 +239,7 @@ before you install one, and worth checking in this one:
   pale sheen is painted over the top of it, which reads as a grey box.
 
 All four are documented, with the reasoning, in
-[`SKIN-AND-RSD-FORMAT.md`](SKIN-AND-RSD-FORMAT.md). None of it appears to be
+[`SKIN-FORMAT.md`](SKIN-FORMAT.md). None of it appears to be
 written down anywhere else, which is probably why so many skins get it wrong.
 
 ### Recolouring it
@@ -277,111 +272,17 @@ you are tweaking `skin.rsn` by hand.
 
 ---
 
-## Installing the updater
+## The station updater
 
-1. Copy both files from `Updater\` into your RadioSure folder, next to
-   `RadioSure.exe`.
-2. Close RadioSure.
-3. Double-click **`Update Stations.cmd`**. Takes about two minutes.
-
-![The updater running](screenshot-updater.png)
-
-It downloads the current Radio-Browser directory, converts it to `.rsd`, and
-installs it. Your previous database is moved to `Stations\_previous\` rather
-than deleted, and `RadioSure.xml` — your favourites, history and settings — is
-never written to.
-
-That is the run going well. What the picture cannot show is the part that
-matters most on a bad day: Radio-Browser throttles bulk requests, and when it
-answers with a `502` or `503` the script tries the next mirror, then backs off
-15, 45 and 90 seconds before trying again, rather than falling over or — worse —
-installing a half-downloaded list. It does not match on a status code at all: any
-failed mirror, timeout included, takes the same path.
-
-### What it does to the list
-
-- Drops HLS and video-container streams. RadioSure ships a 2013 build of BASS
-  that cannot play them; they fail silently when clicked, which is worse than
-  not being listed.
-- Merges duplicate listings of the same station into the format's six URL slots,
-  so a station with dead primary stream can fall back.
-- Derives Genre from Radio-Browser tags, ranked by how commonly each tag is used
-  across the whole directory, so real genres come first and one-off vanity tags
-  go last.
-- Puts tags, codec, bitrate and homepage in Description, which RadioSure's
-  filter box searches.
-
-### Options
-
-```
-.\Update-RadioSureStations.ps1 -DryRun              # build it, install nothing
-.\Update-RadioSureStations.ps1 -MaxStations 30000   # cap to the most popular
-.\Update-RadioSureStations.ps1 -BackupDir "D:\Backups\RadioSure"
-.\Update-RadioSureStations.ps1 -Scheduled           # unattended mode, see below
-```
-
-`-BackupDir` copies `RadioSure.xml` somewhere safe on every successful run and
-keeps the last dozen snapshots. It is empty by default; set it to a real path
-and your favourites get backed up automatically. Recommended — the station list
-rebuilds in two minutes, your favourites do not.
-
-### Running it weekly by itself
-
-`-Scheduled` mode never blocks and never nags: it writes to `update-log.txt`,
-skips if the database is under six days old, and **defers if RadioSure is
-running** rather than failing. So a task that fires repeatedly through the day
-will quietly catch a moment when the player is closed.
-
-To register it (no admin rights needed — adjust the path):
-
-```powershell
-$rs = "D:\RadioSure"        # the folder RadioSure.exe is in
-$action = New-ScheduledTaskAction -Execute "powershell.exe" `
-  -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$rs\Update-RadioSureStations.ps1`" -Scheduled" `
-  -WorkingDirectory $rs
-$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 9am
-$rep = (New-ScheduledTaskTrigger -Once -At (Get-Date) `
-  -RepetitionInterval (New-TimeSpan -Hours 2) `
-  -RepetitionDuration (New-TimeSpan -Hours 12)).Repetition
-$trigger.Repetition = $rep
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew
-Register-ScheduledTask -TaskName "RadioSure Station Update" `
-  -Action $action -Trigger $trigger -Settings $settings -Force
-```
-
-### If it fails
-
-It is deliberately cautious: if the download is short, or Radio-Browser is
-throttling, it aborts and leaves your existing list alone. Radio-Browser answers
-bulk requests with a `502` or `503` when hit repeatedly — the script tries the
-other mirrors, then backs off and retries, so just run it again later.
-
-### Read the log before you theorise
-
-Every run appends to **`update-log.txt`**, next to `RadioSure.exe`. Timestamps,
-station counts at each stage, and the exact text of any error — including the
-runs that failed and retried, which are the ones worth having.
-
-```
-2026-08-02 09:57:02  WARN: Mirror failed: The remote server returned an error: (503) Server Unavailable.
-2026-08-02 09:57:02  WARN: Waiting 15 seconds before retrying (the server throttles bulk downloads) ...
-2026-08-02 10:00:46  Done. 50103 stations installed. Start RadioSure.
-```
-
-This is not decoration. The sentence above about `502` and `503` was wrong for
-months — it named only the `503` — and the log is what corrected it: seven runs,
-three of each, evenly split. If something looks off, read the log before
-believing anyone's memory of it, including your own.
-
-Unattended runs write there too, so a task that fired at 9am while you were
-asleep still leaves you the whole story.
+It has moved to its own repo:
+**[radiosure-station-updater](https://github.com/SilentFrequency/radiosure-station-updater)**.
 
 ---
 
 ## Requirements
 
-Windows PowerShell 5.1 (already on every Windows 10/11 box) and an internet
-connection. No installs, no modules, no dependencies.
+Installing a skin needs nothing. Rebuilding one from its generator needs only
+Windows PowerShell 5.1, already on every Windows 10/11 box.
 
 ---
 
@@ -392,9 +293,6 @@ connection. No installs, no modules, no dependencies.
 - **[radiosure.fr](https://www.radiosure.fr)** and the RB2RS converter by
   **Philiweb / GHbasicuser**, who has kept this app supplied with stations since
   2022. If you use RadioSure at all, you are standing on his work.
-- **[Radio-Browser](https://www.radio-browser.info)** — the community station
-  directory this pulls from. Free, open, checks every stream every 24 hours.
-  Consider contributing corrections there; it helps everyone downstream.
 - **[JazzfanRS/Radiosure-station-database](https://github.com/JazzfanRS/Radiosure-station-database)**
   preserves the final official 2022 database and installer.
 - **Fallout**, **Vault-Tec** and the Radiation King are trademarks of **Bethesda
